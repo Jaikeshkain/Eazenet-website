@@ -280,7 +280,7 @@ p{margin:0}
 .tlist .ic svg{width:19px;height:19px}
 .tlist b{font-weight:600}
 .tlist span{color:var(--muted);font-size:15px}
-.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plats{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:16px}
 .plat{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:rgba(8,14,30,.75);display:flex;flex-direction:column;gap:10px;min-width:0}
 .plat .side{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--p)}
 .plat h3{font-size:1.5rem;}
@@ -316,6 +316,12 @@ p{margin:0}
 .cmp tbody th{font-weight:500;color:var(--fg)}
 .cmp tbody td{color:var(--muted)}
 .cmp tbody td:last-child{color:var(--fg);background:color-mix(in srgb,var(--p) 8%,transparent)}
+.plat .dl{justify-content:center;text-align:center}
+.plat .dl small{font:500 11px var(--f-mono);opacity:.75}
+.feat .side{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--p)}
+.ai-safe{list-style:none;margin:20px 0 0;padding:18px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px;border:1px solid var(--line);border-radius:var(--r);background:rgba(8,14,30,.75);font-size:15px}
+.ai-safe li{display:flex;gap:10px;align-items:flex-start;color:var(--muted)}
+.ai-safe svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--p)}
 .plat .soon{font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line-2);border-radius:999px;padding:9px 12px;text-align:center}
 /* fasway demo */
 .fw-demo{display:grid;grid-template-columns:1.5fr auto;gap:clamp(20px,4vw,48px);align-items:center}
@@ -433,6 +439,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);background:
 @media (max-width:980px){
   .bento .pcard{grid-column:span 6!important}
   .feats.four,.plats{grid-template-columns:1fr 1fr}
+  .ai-safe{grid-template-columns:1fr}
   .prices{grid-template-columns:minmax(0,1fr)}
   .trust,.fw-demo{grid-template-columns:1fr}
   .fw-demo{justify-items:center}
@@ -473,7 +480,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);background:
   .p-name{font-size:clamp(2.2rem,6vw,3.6rem)}
 }
 @media (max-width:560px){
-  .pillars,.steps,.feats,.feats.four,.flow,.plats,.tlist{grid-template-columns:1fr}
+  .pillars,.steps,.feats,.feats.four,.flow,.plats,.tlist,.ai-safe{grid-template-columns:1fr}
   .dock{display:none}
   .win{width:84%}
   .row2{grid-template-columns:1fr}

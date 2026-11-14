@@ -113,44 +113,57 @@ const P = {
     demo:null
   },
   "fasway": {
-    name:"Fasway", short:"Fasway", color:"#4f8cff", cat:"Productivity · Windows · Mac · Android", status:"v1.3.1", icon:"/fasway.png",
-    tagline:"Your phone is now your laptop's remote.",
-    one:"Fasway turns your Android phone into a touchpad, a keyboard, a voice typist and a remote control for your Windows laptop or Mac. Scan a QR code once, and from then on your phone connects on its own whenever you're on the same Wi-Fi.",
-    tags:["Version 1.3.1","Windows 10 / 11 & macOS","Android app or any phone browser"],
-    card:"Your phone becomes a touchpad, keyboard, voice typist and remote for your laptop.",
+    name:"Fasway", short:"Fasway", color:"#4f8cff", cat:"Productivity · Windows · Mac · Android", status:"v1.5.0", icon:"/fasway.png",
+    tagline:"Your phone, a smart remote for your laptop.",
+    one:"Fasway turns an Android phone into a touchpad, keyboard, voice typist and AI assistant for a Windows laptop or Mac over the same Wi-Fi, with a live view of the laptop screen.",
+    tags:["Version 1.5.0","Windows 11 &amp; macOS","Android 7.0 or newer"],
+    card:"Your phone becomes a touchpad, keyboard, voice typist and AI assistant for your laptop.",
     before:["Getting up every time you need to pause, scroll or click","Typing long text on a laptop that's across the room","Emailing yourself files and copied text","Re-pairing every time the laptop's IP address changes"],
-    after:["Touchpad, keyboard and remote right on your phone","Connects on its own whenever you're on the same Wi-Fi","Clipboard and files move both ways in a tap","Everything stays on your local network, except voice recognition"],
-    featTitle:"Eight tools in one app.",
+    after:["Touchpad, keyboard and voice typing right on your phone","Ask the laptop to do things in English, Hindi or Hinglish","Clipboard and files move both ways in a tap","Connects on its own whenever you're on the same Wi-Fi"],
+    featTitle:"Everything from the phone in your hand.",
     feats:[
-      ["pad","Touchpad","Move, tap, right-click, scroll with two fingers and drag, just like a real trackpad. Adjust speed, acceleration and natural scrolling."],
-      ["monitor","Live screen preview","See your laptop's screen on your phone, with sound, and control it by touch. Pinch to zoom up to 6×, go full screen in landscape, and pick from 480p up to 1080p."],
-      ["keyboard","Live keyboard","Every letter appears on the laptop instantly. Works with any phone keyboard, including autocorrect, swipe, Hindi and emoji, plus Ctrl/Alt/Shift/Win, arrows, F-keys and one-tap Copy, Paste, Undo and Save."],
-      ["mic","Voice typing","Speak in English, Hindi or Hinglish and Fasway types wherever your cursor is. Hinglish comes out in Roman script or Devanagari, and you can review the text before sending it."],
-      ["apps","Apps & quick actions","One-tap buttons to open apps or websites, type saved text, press shortcuts or run multi-step macros. Switch, minimize or close laptop windows, and open links in the laptop's browser."],
-      ["sliders","Laptop controls","Battery, CPU and RAM at a glance, with charger and low-battery alerts. Control Spotify, YouTube, VLC and more with artwork and a seek bar. Volume, brightness, lock, sleep, restart and shut down."],
-      ["clip","Shared clipboard","Copy on the laptop and paste on your phone, or the other way round. Pick “Copy to laptop” from any app's text menu, or tap “Send clipboard” in the notification shade."],
-      ["folder","File transfer","Send files from phone to laptop, or right-click in Windows Explorer and choose “Send to phone”. Drag files onto the Fasway window and see live progress, speed and time left."]
+      ["pad","Touchpad","Move, click, right-click, scroll and drag with familiar multi-finger gestures."],
+      ["keyboard","Keyboard","Type live into any app, with shortcut keys and arrows."],
+      ["mic","Voice typing","Speak in English, Hindi or Hinglish and the words are typed on the laptop."],
+      ["monitor","Live laptop screen","Watch and control the laptop screen by touch, with landscape full screen."],
+      ["sparkle","AI assistant","Tell the laptop what to do in everyday language, by voice or text."],
+      ["clip","Clipboard and files","Copy on one device, paste on the other. Send files both ways, or right-click a file in Windows Explorer."],
+      ["sliders","Controls and status","Media, volume, brightness and power, plus now playing, battery, CPU and RAM."],
+      ["apps","Apps and windows","See open windows, switch between them, and launch apps and saved quick actions."]
     ],
+    // ai: the assistant's three layers (cheapest first) and the safety rules enforced in code
+    ai:{title:"An assistant that speaks Hinglish.",
+      lede:"Say “YouTube pe Arijit ke gaane chala de” or “volume thoda kam karo aur battery batao” and the laptop does it. Hold the mic to talk; answers are read aloud.",
+      layers:[
+        ["bolt","Built-in commands","Volume, brightness, music, power, apps, websites, search and typing run instantly on the laptop. No internet, no account, no cost."],
+        ["chat","Everyday sentences","English, Hindi and Hinglish are understood offline too, including multi-step requests and follow-ups like “aur kam karo”."],
+        ["sparkle","Your choice of AI","Anything else goes to the model you pick, Claude Opus 5.5, Haiku 5.5, GPT-6 Luna or Sol, using your own API key."]
+      ],
+      safe:["It can't run terminal commands, delete files or read your clipboard","Shutting down, closing windows and sign-in pages need a tap on your phone","Spending limits per task and per day, plus a STOP button"]},
     security:[
-      ["check","You approve every new phone","A QR code or link on its own can't control your laptop."],
-      ["key","Each phone gets its own secret key","The laptop stores only a hash of it, and you can remove a phone at any time."],
-      ["shield","Encrypted, with certificate pinning","The Android app checks it's really your laptop, so an impostor can't pretend to be it."],
-      ["home","Stays on your local network","Only voice recognition uses Google's speech service."]
+      ["shield","Encrypted link","HTTPS and secure WebSockets, with the laptop's certificate pinned from the pairing QR code."],
+      ["check","You approve every phone","Scanning the QR code isn't enough: the laptop asks before a new phone can connect."],
+      ["key","A secret key per phone","The laptop stores only a hash of it, and you can remove a phone at any time."],
+      ["home","Stays on your Wi-Fi","Nothing goes through a Fasway server, and AI API keys never leave the laptop."]
     ],
     just:[
-      ["wifi","Finds your laptop by itself","On any Wi-Fi, even after its IP address changes."],
-      ["tray","Runs quietly in the system tray","And can start with Windows."],
-      ["battery","Saves battery","The screen stream runs only while you're looking at it."]
+      ["wifi","Finds your laptop by itself","On any network, even after its IP address changes."],
+      ["layers","Several laptops","Pair more than one and switch between them in a tap."],
+      ["tray","Runs quietly in the system tray","And can start with Windows."]
     ],
+    // dl: [label, file in the GitHub release, size, primary?]
+    release:"https://github.com/Jaikeshkain/Fasway/releases/tag/v1.5.0",
+    dlBase:"https://github.com/Jaikeshkain/Fasway/releases/download/v1.5.0/",
+    dlLede:"Install Fasway on your laptop, then the app on your Android phone. Version 1.5.0.",
     platforms:[
-      {os:"Windows",ver:"Windows 10 / 11",side:"Laptop",note:"Includes laptop sound on your phone."},
-      {os:"macOS",ver:"Apple Silicon & Intel",side:"Laptop",note:"First launch: click “Open Anyway” in System Settings → Privacy & Security, since the app isn't signed by Apple yet."},
-      {os:"Android",ver:"Native app",side:"Phone",note:"Full experience, including the shared clipboard shortcuts."},
-      {os:"Any phone browser",ver:"No install needed",side:"Phone",note:"Works best in Chrome. Voice typing needs Chrome and an internet connection."}
+      {os:"Android",ver:"Android 7.0 or newer",side:"Phone",dl:[["Download APK","Fasway-v1.5.0-arm64.apk","45 MB",1],["Older 32-bit phones","Fasway-v1.5.0-arm32.apk","35 MB"]],note:"Open the APK on your phone. Android asks once to allow installs from that app."},
+      {os:"Windows",ver:"Windows 11",side:"Laptop",dl:[["Download for Windows","Fasway-windows.zip","",1]],note:"Unzip and run Fasway.exe. The app isn't signed yet, so if Windows SmartScreen warns, choose More info → Run anyway."},
+      {os:"macOS",ver:"Apple Silicon &amp; Intel",side:"Laptop",dl:[["Apple Silicon (M1–M4)","Fasway-mac-arm64.dmg","",1],["Intel Mac","Fasway-mac-x86_64.dmg",""]],note:"First launch: click “Open Anyway” in System Settings → Privacy &amp; Security, since the app isn't signed by Apple yet."}
     ],
-    flow:[["Install","Install Fasway on your laptop and open it. A QR code appears."],["Scan","Scan the QR code with the Fasway Android app, or with your phone camera to use the web version."],["Approve","Approve your phone on the laptop. You're connected."]],
-    who:["Students","Presenters","Couch & bed laptop users","Hindi & Hinglish typists","Movie nights"],
-    demo:"fw", cta:"Get Fasway", contactH:"Questions about Fasway?"
+    flow:[["Download","Install Fasway on your laptop and the app on your Android phone."],["Scan","Open Fasway on the laptop and scan its QR code with the app."],["Approve","Approve your phone on the laptop. You're connected."]],
+    who:["Students","Presenters","Couch &amp; bed laptop users","Hindi &amp; Hinglish typists","Movie nights"],
+    stack:["Flutter","Python","WebRTC","mDNS / Bonjour","Anthropic &amp; OpenAI","TLS with certificate pinning"],
+    demo:"fw", cta:"Download Fasway", contactH:"Questions about Fasway?"
   },
   "smart-hardware": {
     name:"Smart Room Device", short:"Smart Room Device", color:"#45e3b5", cat:"Hardware · IoT", status:"Hardware",
@@ -326,6 +339,12 @@ function renderProduct(id){
     <div class="feats ${p.feats.length===8?"four":""}">${p.feats.map(f=>`<div class="feat"><span class="ic">${I[f[0]]}</span><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("")}</div>
   </div></section>
 
+  ${p.ai?`<section class="band solid" id="assistant"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow" style="color:var(--p)">AI assistant</span><h2 class="h2">${p.ai.title}</h2></div><p class="lede">${p.ai.lede}</p></div>
+    <div class="feats">${p.ai.layers.map((f,i)=>`<div class="feat"><span class="ic">${I[f[0]]}</span><span class="side">Layer ${i+1}</span><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("")}</div>
+    <ul class="ai-safe">${p.ai.safe.map(x=>`<li>${I.shield}${x}</li>`).join("")}</ul>
+  </div></section>`:""}
+
   ${p.compare?`<section class="band solid" id="compare"><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow" style="color:var(--p)">Compare</span><h2 class="h2">${p.compare.title}</h2></div></div>
     <div class="cmp-wrap"><table class="cmp"><thead><tr><th scope="col">Feature</th><th scope="col">${p.compare.old}</th><th scope="col">${p.short}</th></tr></thead>
@@ -341,8 +360,8 @@ function renderProduct(id){
   </div></section>`:""}
 
   ${p.platforms?`<section class="band" id="pv-platforms"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow" style="color:var(--p)">Available for</span><h2 class="h2">Your laptop. Your phone.</h2></div><p class="lede">Fasway runs on the laptop and pairs with an Android phone, or any phone browser with no install.</p></div>
-    <div class="plats">${p.platforms.map(x=>`<div class="plat"><span class="side">${x.side}</span><h3>${x.os}</h3><span class="ver">${x.ver}</span><span class="soon">Download link coming soon</span><p>${x.note}</p></div>`).join("")}</div>
+    <div class="sec-head"><div><span class="eyebrow" style="color:var(--p)">Available for</span><h2 class="h2">Your laptop. Your phone.</h2></div><p class="lede">${p.dlLede||""}${p.release?` <a href="${p.release}" target="_blank" rel="noopener" style="color:var(--p);text-decoration:underline">All downloads and release notes</a>`:""}</p></div>
+    <div class="plats" style="--n:${p.platforms.length}">${p.platforms.map(x=>`<div class="plat"><span class="side">${x.side}</span><h3>${x.os}</h3><span class="ver">${x.ver}</span>${x.dl?x.dl.map(d=>`<a class="btn ${d[3]?"btn-primary":"btn-ghost"} dl" href="${p.dlBase}${d[1]}" rel="noopener">${d[0]}${d[2]?` <small>${d[2]}</small>`:""}</a>`).join(""):`<span class="soon">Download link coming soon</span>`}<p>${x.note}</p></div>`).join("")}</div>
   </div></section>`:""}
 
   <section class="band solid"><div class="wrap">
@@ -359,6 +378,7 @@ function renderProduct(id){
     <span class="eyebrow" style="color:var(--p)">Made for</span>
     ${p.whoLede?`<p class="lede">${p.whoLede}</p>`:""}
     <div class="audience">${p.who.map(w=>`<span>${w}</span>`).join("")}</div>
+    ${p.stack?`<span class="eyebrow" style="color:var(--p)">Built with</span><div class="tags">${p.stack.map(t=>`<span class="chip">${t}</span>`).join("")}</div>`:""}
   </div></section>
 
   ${p.pricing?`<section class="band solid" id="pricing"><div class="wrap">
