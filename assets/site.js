@@ -113,10 +113,10 @@ const P = {
     demo:null
   },
   "fasway": {
-    name:"Fasway", short:"Fasway", color:"#4f8cff", cat:"Productivity · Windows · Mac · Android", status:"v1.5.0", icon:"/fasway.png",
+    name:"Fasway", short:"Fasway", color:"#4f8cff", cat:"Productivity · Windows · Mac · Android", status:"v1.5.2", icon:"/fasway.png",
     tagline:"Your phone, a smart remote for your laptop.",
     one:"Fasway turns an Android phone into a touchpad, keyboard, voice typist and AI assistant for a Windows laptop or Mac over the same Wi-Fi, with a live view of the laptop screen.",
-    tags:["Version 1.5.0","Windows 11 &amp; macOS","Android 7.0 or newer"],
+    tags:["Version 1.5.2","Windows 11 &amp; macOS","Android 7.0 or newer"],
     card:"Your phone becomes a touchpad, keyboard, voice typist and AI assistant for your laptop.",
     before:["Getting up every time you need to pause, scroll or click","Typing long text on a laptop that's across the room","Emailing yourself files and copied text","Re-pairing every time the laptop's IP address changes"],
     after:["Touchpad, keyboard and voice typing right on your phone","Ask the laptop to do things in English, Hindi or Hinglish","Clipboard and files move both ways in a tap","Connects on its own whenever you're on the same Wi-Fi"],
@@ -137,9 +137,9 @@ const P = {
       layers:[
         ["bolt","Built-in commands","Volume, brightness, music, power, apps, websites, search and typing run instantly on the laptop. No internet, no account, no cost."],
         ["chat","Everyday sentences","English, Hindi and Hinglish are understood offline too, including multi-step requests and follow-ups like “aur kam karo”."],
-        ["sparkle","Your choice of AI","Anything else goes to the model you pick, Claude Opus 5.5, Haiku 5.5, GPT-6 Luna or Sol, using your own API key."]
+        ["sparkle","Your choice of AI","Anything else, like pressing an app's buttons or working on a web page, goes to the model you pick: Claude Opus 5.5, Haiku 5.5, GPT-6 Luna or Sol, with your own API key."]
       ],
-      safe:["It can't run terminal commands, delete files or read your clipboard","Shutting down, closing windows and sign-in pages need a tap on your phone","Spending limits per task and per day, plus a STOP button"]},
+      safe:["It can't run terminal commands, delete files or read your clipboard","Shutting down, risky buttons like delete or pay, and sign-in pages need a tap on your phone","Spending limits per task and per day, plus a STOP button"]},
     security:[
       ["shield","Encrypted link","HTTPS and secure WebSockets, with the laptop's certificate pinned from the pairing QR code."],
       ["check","You approve every phone","Scanning the QR code isn't enough: the laptop asks before a new phone can connect."],
@@ -152,11 +152,11 @@ const P = {
       ["tray","Runs quietly in the system tray","And can start with Windows."]
     ],
     // dl: [label, file in the GitHub release, size, primary?]
-    release:"https://github.com/Jaikeshkain/Fasway/releases/tag/v1.5.0",
-    dlBase:"https://github.com/Jaikeshkain/Fasway/releases/download/v1.5.0/",
-    dlLede:"Install Fasway on your laptop, then the app on your Android phone. Version 1.5.0.",
+    release:"https://github.com/Jaikeshkain/Fasway/releases/tag/v1.5.2",
+    dlBase:"https://github.com/Jaikeshkain/Fasway/releases/download/v1.5.2/",
+    dlLede:"Install Fasway on your laptop, then the app on your Android phone. Version 1.5.2.",
     platforms:[
-      {os:"Android",ver:"Android 7.0 or newer",side:"Phone",dl:[["Download APK","Fasway-v1.5.0-arm64.apk","45 MB",1],["Older 32-bit phones","Fasway-v1.5.0-arm32.apk","35 MB"]],note:"Open the APK on your phone. Android asks once to allow installs from that app."},
+      {os:"Android",ver:"Android 7.0 or newer",side:"Phone",dl:[["Download APK","Fasway-v1.5.2-arm64.apk","45 MB",1],["Older 32-bit phones","Fasway-v1.5.2-arm32.apk","35 MB"]],note:"Open the APK on your phone. Android asks once to allow installs from that app."},
       {os:"Windows",ver:"Windows 11",side:"Laptop",dl:[["Download for Windows","Fasway-windows.zip","",1]],note:"Unzip and run Fasway.exe. The app isn't signed yet, so if Windows SmartScreen warns, choose More info → Run anyway."},
       {os:"macOS",ver:"Apple Silicon &amp; Intel",side:"Laptop",dl:[["Apple Silicon (M1–M4)","Fasway-mac-arm64.dmg","",1],["Intel Mac","Fasway-mac-x86_64.dmg",""]],note:"First launch: click “Open Anyway” in System Settings → Privacy &amp; Security, since the app isn't signed by Apple yet."}
     ],
