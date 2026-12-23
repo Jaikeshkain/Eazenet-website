@@ -44,6 +44,7 @@ main{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,
 .tabs button{background:none;border:0;border-radius:0;padding:12px 2px;color:var(--muted)}
 .tabs button[aria-current="true"]{color:var(--text);background:var(--s2)}
 .big{padding:16px;font-weight:600}
+.card.dish{flex-direction:row;flex-wrap:nowrap}.dish img{flex:none;border-radius:10px}.dish .info{flex:1;min-width:0}.dish .row{flex-wrap:nowrap}
 .msgs{display:flex;flex-direction:column;gap:6px}
 .msg{padding:8px 11px;border-radius:12px;background:var(--s2);max-width:85%;align-self:flex-start;overflow-wrap:anywhere}
 .msg.me{align-self:flex-end;background:var(--accent);color:#fff}
@@ -61,7 +62,7 @@ form.send{display:flex;gap:8px}
 <div class="switch"><button type="button" data-view="guest">Guest phone</button><button type="button" data-view="desk">Reception screen</button></div>
 <main><section class="desk" id="desk" aria-label="Reception screen"></section><section class="phone" id="phone" aria-label="Guest phone"></section></main>
 <script>
-const MENU=[["Masala Chai",60],["Veg Sandwich",180],["Paneer Butter Masala",320],["Butter Naan",70],["Gulab Jamun",120]];
+const MENU=[["Masala Chai",60,"chai"],["Veg Sandwich",180,"sandwich"],["Paneer Butter Masala",320,"paneer"],["Butter Naan",70,"naan"],["Gulab Jamun",120,"jamun"]];
 const SERVICES=["Housekeeping","Laundry","Maintenance","Something else"];
 const NAV=[["dash","Dashboard"],["stays","Guest Stays"],["chat","Messages"],["req","Service Requests"],["food","Food Orders"],["hist","Call History"]];
 const REQ=["New","Accepted","Completed"],FOOD=["Received","Preparing","Delivered"];
@@ -88,7 +89,7 @@ function guest(){
       <h2>Hotel services</h2><div class="grid">${SERVICES.map(s=>btn("request",s,"big",s)).join("")}</div>
       ${S.req.length?`<h2>My requests</h2>${S.req.map(r=>`<div class="card row">${r.type}${tag(REQ,r.s)}</div>`).join("")}`:""}`;
     if(S.tab==="chat")body=`<h2>Reception</h2>${msgs("guest")}<div style="margin-top:auto">${sendForm("guest","dg","Message reception…")}</div>`;
-    if(S.tab==="menu")body=`<h2>Menu</h2>${MENU.map((m,i)=>`<div class="card row"><span>${m[0]}<br><span class="muted">₹${m[1]}</span></span><span class="row">${S.cart[i]?btn("less","−","",i)+S.cart[i]:""}${btn("more","+","",i)}</span></div>`).join("")}
+    if(S.tab==="menu")body=`<h2>Menu</h2>${MENU.map((m,i)=>`<div class="card row dish"><img src="food/${m[2]}.svg" alt="${m[0]}" width="56" height="56"><span class="info">${m[0]}<br><span class="muted">₹${m[1]}</span></span><span class="row">${S.cart[i]?btn("less","−","",i)+S.cart[i]:""}${btn("more","+","",i)}</span></div>`).join("")}
       ${total()?btn("order",`Place order · ₹${total()}`,"p big"):""}${S.orders.length?`<h2>Your orders</h2>${S.orders.map(o=>`<div class="card"><div class="row">₹${o.total}${tag(FOOD,o.s)}</div><span class="muted">${o.items}</span></div>`).join("")}`:""}`;
     if(S.tab==="stay")body=`<h2>Your stay</h2><div class="card"><div class="row">Guest<b>${esc(S.name)}</b></div><div class="row">Room<b>${esc(S.room)}</b></div><div class="row">Nights<b>${esc(S.nights)}</b></div></div>${btn("askout","Ask reception for checkout","big")}`;
     tabs=`<div class="tabs">${[["home","Home"],["chat","Chat"+(S.unreadG?` (${S.unreadG})`:"")],["menu","Menu"],["stay","My stay"]].map(t=>`<button type="button" data-act="tab" data-arg="${t[0]}" aria-current="${S.tab===t[0]}">${t[1]}</button>`).join("")}</div>`;
