@@ -64,6 +64,13 @@ for (const p of products) {
   console.log(`wrote ${p.slug}/index.html`);
 }
 
+// Home page sections get their own folder, so /contact/ and friends work without a # in the address.
+for (const s of ["products", "approach", "process", "contact"]) {
+  mkdirSync(join(root, s), { recursive: true });
+  writeFileSync(join(root, s, "index.html"), home);
+  console.log(`wrote ${s}/index.html`);
+}
+
 writeFileSync(join(root, "404.html"),
   page({ title: "Page not found · Eazenet", desc: "This page doesn't exist. Explore Eazenet products instead.", url: `${SITE}/`, robots: "noindex" }));
 

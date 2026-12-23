@@ -81,6 +81,7 @@ const P = {
     contactP:"Move beyond traditional room telephones. Give your guests the freedom to communicate from their smartphones while your reception manages everything through one centralized platform.",
     contactEnd:"QR Hotel Connect: the smarter way to stay connected.",
     faq:[["Do guests need to install an app?","No. Guests scan the QR code and use it in their phone browser."],["Can more than one guest in a room use it?","Yes. Everyone in the room can join from their own phone and share one conversation."],["What happens at checkout?","Communication access ends automatically. Stay records remain available to reception."],["How much does it cost?","For product and pricing enquiries, email contact@eazenet.online."]],
+    shots:[["/assets/screens/qr-connect-1.svg","Guest page"],["/assets/screens/qr-connect-2.svg","Reception dashboard"],["/assets/screens/qr-connect-3.svg","Service requests"]],
     demo:"qr"
   },
   "gym-erp": {
@@ -101,6 +102,7 @@ const P = {
     flow:[["Set up","Add your plans, pricing and staff."],["Enroll","Register members and assign their plans."],["Run","Attendance and billing are tracked every day."],["Grow","Use the numbers to keep members and plan ahead."]],
     who:["Gyms","Fitness studios","CrossFit boxes","Yoga centres","Multi-branch chains"],
     faq:[["What can I manage with it?","Memberships, billing and renewals, attendance, staff and trainers, reminders and business insights."],["Who is it for?","Gyms, fitness studios, CrossFit boxes, yoga centres and multi-branch chains."],["How much does it cost?","For product and pricing enquiries, email contact@eazenet.online."]],
+    shots:[["/assets/screens/gym-erp-1.svg","Dashboard"],["/assets/screens/gym-erp-2.svg","Members"],["/assets/screens/gym-erp-3.svg","Billing"]],
     demo:null
   },
   "fasway": {
@@ -155,13 +157,14 @@ const P = {
     who:["Students","Presenters","Couch &amp; bed laptop users","Hindi &amp; Hinglish typists","Movie nights"],
     stack:["Flutter","Python","WebRTC","mDNS / Bonjour","Anthropic &amp; OpenAI","TLS with certificate pinning"],
     faq:[["What do I need?","An Android phone (7.0 or newer) and a Windows 11 laptop or a Mac, on the same Wi-Fi."],["Does it need the internet?","Built-in commands and everyday sentences work offline. Other AI requests go to the model you choose, using your own API key."],["Why does my computer warn me during installation?","The desktop app is not signed yet. The download section explains how to open it."],["How much does it cost?","For product and pricing enquiries, email contact@eazenet.online."]],
+    shots:[["/assets/screens/fasway-1.svg","Touchpad"],["/assets/screens/fasway-2.svg","Live screen"],["/assets/screens/fasway-3.svg","AI assistant"]],
     demo:"fw", cta:"Download Fasway", contactH:"Questions about Fasway?"
   },
   "smart-hardware": {
-    name:"Smart Room Device", short:"Smart Room Device", color:"#45e3b5", cat:"Hardware · IoT", status:"Hardware",
+    name:"Smart Room Device", short:"Smart Room Device", color:"#45e3b5", cat:"Hardware · IoT", status:"Prototype", demoLabel:"Register interest",
     full:"Smart Hotel Communication Hardware",
     one:"A wireless device that replaces the old room telephone. Guests press one button to reach reception, housekeeping, room service, maintenance or emergency help.",
-    tags:["Wireless","One-press buttons","Emergency priority"],
+    tags:["Prototype · Coming soon","Wireless","One-press buttons","Emergency priority"],
     card:"A wireless button device that replaces hotel room telephones.",
     before:["Room phones need wiring and an exchange","Guests don't know extension numbers","Language barriers on calls","Emergency calls queue behind routine ones"],
     after:["Wireless device, no phone lines to run","A clear button for each service","Works for every guest, in any language","Emergency alerts get top priority"],
@@ -175,7 +178,8 @@ const P = {
     ],
     flow:[["Press","The guest presses a service button."],["Alert","The request reaches staff with the room number."],["Route","It goes to the right department."],["Resolve","Staff respond, and emergencies jump the queue."]],
     who:["Hotels","Hospitals & clinics","Senior living","Resorts","Service apartments"],
-    faq:[["Does it need telephone wiring?","No. The device is wireless and needs no phone lines or exchange."],["Which services can guests request?","Reception, housekeeping, room service, maintenance and emergency help."],["How much does it cost?","For product and pricing enquiries, email contact@eazenet.online."]],
+    faq:[["Can I buy it now?","Not yet. It is a prototype and coming soon."],["Does it need telephone wiring?","No. The device is wireless and needs no phone lines or exchange."],["Which services can guests request?","Reception, housekeeping, room service, maintenance and emergency help."],["How much does it cost?","For product and pricing enquiries, email contact@eazenet.online."]],
+    shots:[["/assets/screens/smart-hardware-1.svg","Device front"],["/assets/screens/smart-hardware-2.svg","Device in a room"],["/assets/screens/smart-hardware-3.svg","Staff alerts"]],
     demo:"hw"
   }
 };
@@ -186,7 +190,7 @@ const bento = document.getElementById("bento");
 bento.innerHTML = ORDER.map(id => { const p=P[id]; return `
   <a class="pcard" href="/${id}/" style="--c:${p.color}">
     <canvas class="mini" data-mini="${id}" width="264" height="264" aria-hidden="true"></canvas>
-    <div class="pcard-top"><span class="chip ${p.status!=="In development"?"live":""}">${p.cat}</span></div>
+    <div class="pcard-top"><span class="chip ${p.status!=="Prototype"?"live":""}">${p.cat}</span>${p.status==="Prototype"?`<span class="chip">Coming soon</span>`:""}</div>
     <div class="pcard-foot">
       <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
         <h3>${p.name}</h3><p>${p.card}</p>
@@ -300,7 +304,7 @@ function renderProduct(id){
 
   pv.innerHTML = `
   <div class="p-hero"><div class="wrap"><div class="p-copy">
-    <div class="crumb"><a href="/#products">Products</a><span>/</span><span style="color:var(--p)">${p.cat}</span></div>
+    <div class="crumb"><a href="/products/">Products</a><span>/</span><span style="color:var(--p)">${p.cat}</span></div>
     ${p.icon?`<img class="p-icon" src="${p.icon}" alt="${p.name} app icon" width="56" height="56">`:""}
     <h1 class="p-name"><span class="pgrad">${p.name}</span></h1>
     ${p.tagline?`<p class="p-tag">${p.tagline}</p>`:""}
@@ -325,6 +329,11 @@ function renderProduct(id){
   </div></section>
 
   ${demo}
+
+  <section class="band solid" id="screens"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow" style="color:var(--p)">${p.status==="Prototype"?"Prototype":"Screenshots"}</span><h2 class="h2">A closer look.</h2></div><p class="lede">${p.status==="Prototype"?"Photos of the device are coming soon.":"Real screenshots are coming soon."} These are sample images.</p></div>
+    <div class="shots">${p.shots.map(s=>`<figure><img src="${s[0]}" alt="Sample image: ${s[1]}" width="640" height="400" loading="lazy"><figcaption>${s[1]}</figcaption></figure>`).join("")}</div>
+  </div></section>
 
   <section class="band" id="features"><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow" style="color:var(--p)">What you can do</span><h2 class="h2">${p.featTitle||"Everything in one place."}</h2></div></div>
@@ -1112,7 +1121,7 @@ const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;pr
 addEventListener("scroll",onScroll,{passive:true});
 
 /* ---------- router ---------- */
-const homeSections=["products","approach","process","contact","home"];
+const homeSections=["products","approach","process","contact"];
 const navLinks=[...document.querySelectorAll("[data-nav]")];
 let currentView=null, pendingProduct=null;
 document.addEventListener("click",e=>{const a=e.target.closest("[data-prod]");if(a)pendingProduct=a.dataset.prod;});
@@ -1122,20 +1131,15 @@ document.addEventListener("click",e=>{
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const a=e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;
   const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
-  const slug=slugOf(u.pathname);if(slug&&!P[slug])return;
+  const slug=slugOf(u.pathname);if(slug&&!P[slug]&&!homeSections.includes(slug))return;
   e.preventDefault();
-  if(slug===slugOf(location.pathname)&&u.hash){
-    const el=document.getElementById(u.hash.slice(1));history.replaceState(null,"",u.pathname+u.hash);
-    if(el)goTo(el);
-    navLinks.forEach(n=>n.toggleAttribute("aria-current",n.dataset.nav===u.hash.slice(1)));
-    if(u.hash==="#contact"&&pendingProduct){prefill();}
-    return;
-  }
-  history.pushState(null,"",u.pathname+u.hash);route();
+  history[u.pathname===location.pathname?"replaceState":"pushState"](null,"",u.pathname+u.hash);route();
 });
 function prefill(){const s=document.getElementById("cf-product");if(s)[...s.options].forEach(o=>{if(o.text===pendingProduct)s.value=o.text;});pendingProduct=null;}
 function route(){
   let h=(location.hash||"").slice(1), slug=slugOf(location.pathname);
+  if(!slug&&homeSections.includes(h))history.replaceState(null,"","/"+h+"/");   // old /#section links
+  if(homeSections.includes(slug)){h=slug;slug="";}
   if(!slug&&P[h]){slug=h;h="";history.replaceState(null,"","/"+slug+"/");}   // old #product links
   if(slug&&!P[slug]){slug="";history.replaceState(null,"","/"+location.hash);}
   const isProduct=!!slug;

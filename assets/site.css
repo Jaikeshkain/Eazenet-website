@@ -492,3 +492,15 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);background:
 .doc h2{font-size:1.4rem;margin:36px 0 10px}
 .doc p,.doc li{color:#c3cde4;margin:0 0 12px}
 .doc a{color:var(--sky)}
+
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.shots figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+.pcard-top .chip+.chip{margin-left:auto}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:12px}
+.member{border:1px solid var(--line);border-radius:var(--r);padding:22px;text-align:center}
+.member img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.member h3{font-size:1.1rem;margin:12px 0 2px}
+.member .links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-size:14px}
+@media (max-width:700px){.shots,.team{grid-template-columns:minmax(0,1fr)}}
