@@ -478,7 +478,8 @@ document.getElementById("copyMail").addEventListener("click",async e=>{
   catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById("mailAddr"));const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent="Selected";}
   setTimeout(()=>e.target.textContent="Copy",1600);
 });
-/* Delivered by FormSubmit (formsubmit.co): the first message sent triggers a one-time activation email to MAIL_TO. */
+/* Delivered by Web3Forms (web3forms.com) using the public access key. */
+const WEB3FORMS_KEY="f2acfe42-be18-4176-953c-097cc92d8bc5";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const bad=html=>`<div class="form-ok" style="border-color:rgba(255,93,99,.5);background:rgba(255,93,99,.08)">${html}</div>`;
 document.addEventListener("submit",async e=>{
@@ -489,17 +490,18 @@ document.addEventListener("submit",async e=>{
   if(!name||!/^\S+@\S+\.\S+$/.test(email)){out.innerHTML=bad("Add your name and a valid email so we can reply.");return;}
   if(f._honey.value)return;
   const label=btn.innerHTML;btn.disabled=true;btn.textContent="Sending…";out.innerHTML="";
+  const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),10000);
   try{
-    const r=await fetch("https://formsubmit.co/ajax/"+MAIL_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
-      body:JSON.stringify({name,email,product,message,page:location.href,_subject:"New enquiry: "+product,_replyto:email,_template:"table",_captcha:"false"})});
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},signal:ctrl.signal,
+      body:JSON.stringify({access_key:WEB3FORMS_KEY,name,email,replyto:email,from_name:"Eazenet Website",subject:"New enquiry: "+product,product,message,page:location.href,botcheck:""})});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)==="false")throw new Error(j.message||r.status);
+    if(!r.ok||!j.success)throw new Error(j.message||r.status);
     f.reset();f.product.value=product;
     out.innerHTML=`<div class="form-ok">Thanks, ${esc(name)}. Your message about <b>${esc(product)}</b> is on its way. We'll reply to ${esc(email)} soon.</div>`;
   }catch(_){
     const mail=`mailto:${MAIL_TO}?subject=${encodeURIComponent("Enquiry: "+product)}&body=${encodeURIComponent(message+"\n\n"+name)}`;
     out.innerHTML=bad(`We couldn't send that just now. Please <a href="${mail}" style="text-decoration:underline">email us directly</a> at ${MAIL_TO}.`);
-  }finally{btn.disabled=false;btn.innerHTML=label;}
+  }finally{clearTimeout(timer);btn.disabled=false;btn.innerHTML=label;}
 });
 
 /* ---------- share ---------- */
