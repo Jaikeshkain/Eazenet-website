@@ -80,17 +80,7 @@ const P = {
     contactH:"Ready to modernize your hotel communication?",
     contactP:"Move beyond traditional room telephones. Give your guests the freedom to communicate from their smartphones while your reception manages everything through one centralized platform.",
     contactEnd:"QR Hotel Connect: the smarter way to stay connected.",
-    // cost: [label, amount, "mo" | "once"]; was: old price, shown crossed out
-    pricing:[
-      {plan:"Monthly", price:3999, per:"/ month", note:"No upfront cost. Cancel anytime.",
-        cost:[["Software upkeep",2000,"mo"],["Service &amp; cloud",1999,"mo"],["Upfront payment",0,"once"]],
-        feats:["Start with nothing upfront","Cancel anytime"]},
-      {plan:"Lifetime", was:24000, price:17999, per:"one-time", extra:"+ ₹1,999 / month service &amp; cloud", note:"Buy the software once. Pay only service &amp; cloud after that.",
-        badge:"Saves ₹2,000 / month",
-        cost:[["Software licence",17999,"once"],["Service &amp; cloud",1999,"mo"],["Software upkeep",0,"mo"]],
-        feats:["Own the software for life","No software upkeep fee","Pays for itself after 9 months"]}
-    ],
-    pricingIncl:["QR code for every room","Real-time messaging","Browser voice and video calling","Multi-device connectivity","Digital service requests","Reception dashboard","Digital check-in and checkout","Guest history and records","WhatsApp integration"],
+    faq:[["Do guests need to install an app?","No. Guests scan the QR code and use it in their phone browser."],["Can more than one guest in a room use it?","Yes. Everyone in the room can join from their own phone and share one conversation."],["What happens at checkout?","Communication access ends automatically. Stay records remain available to reception."],["How much does it cost?","For product and pricing enquiries, email contact@eazenet.online."]],
     demo:"qr"
   },
   "gym-erp": {
@@ -110,6 +100,7 @@ const P = {
     ],
     flow:[["Set up","Add your plans, pricing and staff."],["Enroll","Register members and assign their plans."],["Run","Attendance and billing are tracked every day."],["Grow","Use the numbers to keep members and plan ahead."]],
     who:["Gyms","Fitness studios","CrossFit boxes","Yoga centres","Multi-branch chains"],
+    faq:[["What can I manage with it?","Memberships, billing and renewals, attendance, staff and trainers, reminders and business insights."],["Who is it for?","Gyms, fitness studios, CrossFit boxes, yoga centres and multi-branch chains."],["How much does it cost?","For product and pricing enquiries, email contact@eazenet.online."]],
     demo:null
   },
   "fasway": {
@@ -163,6 +154,7 @@ const P = {
     flow:[["Download","Install Fasway on your laptop and the app on your Android phone."],["Scan","Open Fasway on the laptop and scan its QR code with the app."],["Approve","Approve your phone on the laptop. You're connected."]],
     who:["Students","Presenters","Couch &amp; bed laptop users","Hindi &amp; Hinglish typists","Movie nights"],
     stack:["Flutter","Python","WebRTC","mDNS / Bonjour","Anthropic &amp; OpenAI","TLS with certificate pinning"],
+    faq:[["What do I need?","An Android phone (7.0 or newer) and a Windows 11 laptop or a Mac, on the same Wi-Fi."],["Does it need the internet?","Built-in commands and everyday sentences work offline. Other AI requests go to the model you choose, using your own API key."],["Why does my computer warn me during installation?","The desktop app is not signed yet. The download section explains how to open it."],["How much does it cost?","For product and pricing enquiries, email contact@eazenet.online."]],
     demo:"fw", cta:"Download Fasway", contactH:"Questions about Fasway?"
   },
   "smart-hardware": {
@@ -183,6 +175,7 @@ const P = {
     ],
     flow:[["Press","The guest presses a service button."],["Alert","The request reaches staff with the room number."],["Route","It goes to the right department."],["Resolve","Staff respond, and emergencies jump the queue."]],
     who:["Hotels","Hospitals & clinics","Senior living","Resorts","Service apartments"],
+    faq:[["Does it need telephone wiring?","No. The device is wireless and needs no phone lines or exchange."],["Which services can guests request?","Reception, housekeeping, room service, maintenance and emergency help."],["How much does it cost?","For product and pricing enquiries, email contact@eazenet.online."]],
     demo:"hw"
   }
 };
@@ -203,8 +196,7 @@ bento.innerHTML = ORDER.map(id => { const p=P[id]; return `
   </a>`;}).join("");
 
 /* ---------- product view ---------- */
-const MAIL_TO="hello@eazenet.online";
-const inr=n=>"₹"+n.toLocaleString("en-IN");
+const MAIL_TO="contact@eazenet.online";
 function contactForm(pre,selected,cta){
   const opts=[...ORDER.map(k=>P[k].name),"A custom project"];
   return `<form class="contact-card" data-contact novalidate>
@@ -318,7 +310,7 @@ function renderProduct(id){
     <div class="cta-row">
       ${p.cta?`<button class="btn btn-primary" type="button" data-jump="pv-platforms">${p.cta} <span class="arr">→</span></button>`:`<button class="btn btn-primary" type="button" data-jump="contact-p">${p.demoLabel||"Book a demo"} <span class="arr">→</span></button>`}
       ${p.exploreFeatures?`<button class="btn btn-ghost" type="button" data-jump="features">Explore features</button>`:""}
-      ${p.pricing?`<button class="btn btn-ghost" type="button" data-jump="pricing">See pricing</button>`:""}
+      <button class="btn btn-ghost" type="button" data-jump="contact-p">Ask about pricing</button>
       <button class="btn btn-ghost" type="button" data-share>${I.share} Share</button>
       ${hint}
     </div>
@@ -381,19 +373,10 @@ function renderProduct(id){
     ${p.stack?`<span class="eyebrow" style="color:var(--p)">Built with</span><div class="tags">${p.stack.map(t=>`<span class="chip">${t}</span>`).join("")}</div>`:""}
   </div></section>
 
-  ${p.pricing?`<section class="band solid" id="pricing"><div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow" style="color:var(--p)">Pricing</span><h2 class="h2">Pay monthly, or buy it once.</h2></div><p class="lede">Both plans get the same ${p.short}. The difference is how you pay for the software.</p></div>
-    <div class="prices" style="--n:${p.pricing.length}">${p.pricing.map(x=>`<div class="price${x.badge?" hi":""}">
-      <div class="price-top"><span class="side">${x.plan}</span>${x.badge?`<span class="chip live" style="--c:var(--p)">${x.badge}</span>`:""}</div>
-      <div class="amt">${x.was?`<s>${inr(x.was)}</s>`:""}<b>${inr(x.price)}</b><span>${x.per}</span></div>
-      ${x.extra?`<span class="save">${x.extra}</span>`:""}
-      <p class="pnote">${x.note}</p>
-      <dl class="pcost">${x.cost.map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]?inr(c[1])+(c[2]==="mo"?" / month":" once"):"₹0"}</dd></div>`).join("")}</dl>
-      <ul class="pfeats">${x.feats.map(f=>`<li>${I.tick}${f}</li>`).join("")}</ul>
-      <button class="btn ${x.badge?"btn-primary":"btn-ghost"}" type="button" data-plan="${x.plan}" style="justify-content:center">Choose ${x.plan} <span class="arr">→</span></button>
-    </div>`).join("")}</div>
-    <div class="pincl"><span class="eyebrow" style="color:var(--p)">Both plans include</span><div class="tags">${p.pricingIncl.map(f=>`<span class="chip">${f}</span>`).join("")}</div></div>
-  </div></section>`:""}
+  <section class="band" id="faq"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow" style="color:var(--p)">FAQ</span><h2 class="h2">Common questions.</h2></div></div>
+    <div class="faq">${p.faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</div>
+  </div></section>
 
   <section class="band solid" style="padding-top:0"><div class="wrap">
     <a class="next" href="/${nid}/" style="--c:${next.color}">
@@ -408,7 +391,8 @@ function renderProduct(id){
       <h2 class="h2">${p.contactH||"See "+p.short+" in action."}</h2>
       <p class="lede">${p.contactP||"Send us a message and our team will get back to you."}</p>
       ${p.contactEnd?`<p class="eyebrow" style="color:var(--p);margin:0">${p.contactEnd}</p>`:""}
-      <div class="mail-line"><span>${MAIL_TO}</span></div>
+      <p class="muted">For product and pricing enquiries, contact us:</p>
+      <div class="mail-line"><a href="mailto:${MAIL_TO}">${MAIL_TO}</a></div>
     </div>
     ${contactForm("pf",p.name,p.demoLabel||(p.contactH?"Send message":"Book a demo"))}
   </div></section>`;
@@ -432,9 +416,6 @@ function renderProduct(id){
   if(p.demo==="fw") wireFasway();
   pv.querySelectorAll("[data-jump]").forEach(jb=>jb.addEventListener("click",()=>{const t=document.getElementById(jb.dataset.jump);if(t)goTo(t);}));
   pv.querySelector("[data-share]").addEventListener("click",e=>shareProduct(id,e.currentTarget));
-  pv.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{
-    const msg=document.getElementById("pf-msg");msg.value=`I'm interested in the ${p.name} ${b.dataset.plan} plan.`;
-    goTo(document.getElementById("contact-p"));setTimeout(()=>document.getElementById("pf-name").focus({preventScroll:true}),900);}));
   if(p.demo==="hw"){
     document.getElementById("hwPad").addEventListener("click",e=>{
       const b=e.target.closest("button"); if(!b) return; hwPress(+b.dataset.b);
@@ -1111,9 +1092,9 @@ function splitWords(el){
 }
 function enhance(root){
   if(!reduce)root.querySelectorAll(".h1,.p-name").forEach(el=>splitWords(el));
-  root.querySelectorAll(".pcard,.feat,.plat,.price,.step,.tcol,.ps,.next").forEach(el=>el.classList.add("tilt"));
+  root.querySelectorAll(".pcard,.feat,.plat,.step,.tcol,.ps,.next").forEach(el=>el.classList.add("tilt"));
   if(reduce||!io)return;
-  [".sec-head",".bento",".pillars",".steps",".feats",".plats",".prices",".flow",".split",".trust",".audience",".manifesto blockquote",".demo",".fw-demo",".phone-demo",".next",".contact"].forEach(sel=>root.querySelectorAll(sel).forEach(g=>{
+  [".sec-head",".bento",".pillars",".steps",".feats",".plats",".flow",".split",".trust",".audience",".manifesto blockquote",".demo",".fw-demo",".phone-demo",".next",".contact"].forEach(sel=>root.querySelectorAll(sel).forEach(g=>{
     const kids=g.matches(".sec-head,.manifesto blockquote,.next,.demo,.fw-demo,.phone-demo")?[g]:[...g.children];
     kids.forEach((k,i)=>{k.classList.add("rv");k.style.setProperty("--d",(Math.min(i,6)*.08)+"s");io.observe(k);});}));
 }
