@@ -189,7 +189,6 @@ const ORDER = ["qr-connect","gym-erp","fasway","smart-hardware"];
 const bento = document.getElementById("bento");
 bento.innerHTML = ORDER.map(id => { const p=P[id]; return `
   <a class="pcard" href="/${id}/" style="--c:${p.color}">
-    <canvas class="mini" data-mini="${id}" width="264" height="264" aria-hidden="true"></canvas>
     <div class="pcard-top"><span class="chip ${p.status!=="Prototype"?"live":""}">${p.cat}</span>${p.status==="Prototype"?`<span class="chip">Coming soon</span>`:""}</div>
     <div class="pcard-foot">
       <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
@@ -732,23 +731,8 @@ builders.home=()=>{
   const rings=[];for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(1,.008,6,160),new THREE.MeshBasicMaterial({color:0x6fd0ff,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));m.rotation.x=Math.PI/2.35;m.userData.o=i/4;rig.add(m);rings.push(m);}
   const orbitR=3.2,tilt=Math.PI/2.35;
   const orbit=new THREE.Points(new THREE.BufferGeometry().setFromPoints(Array.from({length:220},(_,k)=>{const a=k/220*Math.PI*2;return new THREE.Vector3(Math.cos(a)*orbitR,-Math.sin(a)*orbitR*Math.cos(tilt),Math.sin(a)*orbitR*Math.sin(tilt));})),new THREE.PointsMaterial({color:0x6fd0ff,size:.03,transparent:true,opacity:.5,toneMapped:false}));rig.add(orbit);
-  const mk={
-    "qr-connect":()=>{const g=new THREE.Group();const b=new THREE.Mesh(roundedBox(.62,.62,.05,.08,.02),[new THREE.MeshStandardMaterial({map:qrTex(256),roughness:.45}),M.glow(0x3ee0ff,1.2)]);fixCapUV(b.geometry,.62,.62);g.add(b);return g;},
-    "gym-erp":()=>{const g=new THREE.Group();const h=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.8,16),M.chrome());h.rotation.z=Math.PI/2;g.add(h);
-      [-1,1].forEach(s=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.2,6),M.rubber());p.rotation.z=Math.PI/2;p.position.x=s*.33;g.add(p);const r=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.21,6),M.glow(0xffb547,1.6));r.rotation.z=Math.PI/2;r.position.x=s*.33;r.scale.set(1,1.02,1);g.add(r);});return g;},
-    "fasway":()=>{const g=new THREE.Group();g.add(new THREE.Mesh(roundedBox(.36,.68,.05,.07,.015),M.gun()));
-      const f=new THREE.Mesh(new THREE.PlaneGeometry(.3,.3),UI(new THREE.TextureLoader().load("fasway.png",t=>{t.encoding=THREE.sRGBEncoding;}),{transparent:true}));f.position.set(0,.08,.07);g.add(f);
-      const pad=new THREE.Mesh(new THREE.PlaneGeometry(.28,.18),new THREE.MeshBasicMaterial({color:0x1d2a50,toneMapped:false}));pad.position.set(0,-.17,.07);g.add(pad);return g;},
-    "smart-hardware":()=>{const g=new THREE.Group();g.add(new THREE.Mesh(roundedBox(.62,.62,.16,.14,.03),M.glossW()));
-      [[-.13,.13],[.13,.13],[-.13,-.08],[.13,-.08]].forEach(p=>{const k=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.05,24),M.glow(0x45e3b5,.6));k.rotation.x=Math.PI/2;k.position.set(p[0],p[1],.12);g.add(k);});
-      const s=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.05,20),M.glow(0xff5d63,2));s.rotation.x=Math.PI/2;s.position.set(0,-.22,.12);g.add(s);return g;}
-  };
   const labelsEl=document.getElementById("labels");labelsEl.innerHTML="";
   const sats=[];
-  ORDER.forEach((id,i)=>{const s=mk[id]();s.userData={id,a:i*(Math.PI/2)+.4};rig.add(s);sats.push(s);s.add(glowSprite(P[id].color,1.4,.28));
-    const N=26,tg=new THREE.BufferGeometry();tg.setAttribute("position",new THREE.BufferAttribute(new Float32Array(N*3),3));const col=new Float32Array(N*3),c=lin(P[id].color);for(let k=0;k<N;k++){const f=(1-k/N)**2;col[k*3]=c.r*f;col[k*3+1]=c.g*f;col[k*3+2]=c.b*f;}tg.setAttribute("color",new THREE.BufferAttribute(col,3));
-    const trail=new THREE.Line(tg,new THREE.LineBasicMaterial({vertexColors:true,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false}));trail.frustumCulled=false;rig.add(trail);s.userData.trail=trail;s.userData.hist=[];
-    const a=document.createElement("a");a.className="sat-label";a.href="/"+id+"/";a.style.setProperty("--c",P[id].color);a.innerHTML=`<i></i>${P[id].short}`;labelsEl.appendChild(a);s.userData.label=a;});
   const v=new THREE.Vector3();
   return {scene,rig,draggable:true,
     layout(w,h){place(rig,w,h,{rx:3.5,ry:3.1,dy:-.3});},

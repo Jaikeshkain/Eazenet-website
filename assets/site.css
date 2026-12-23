@@ -504,3 +504,19 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);background:
 .member h3{font-size:1.1rem;margin:12px 0 2px}
 .member .links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-size:14px}
 @media (max-width:700px){.shots,.team{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- company sections ---------- */
+.prose{max-width:760px;display:flex;flex-direction:column;gap:16px;font-size:1.15rem;color:#c3cde4;margin-bottom:48px}
+.prose a{color:var(--sky)}
+.mv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mv-card{border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;background:rgba(12,20,40,.62)}
+.mv-card .eyebrow{align-self:flex-start}
+.mv-card h3{font-size:1.3rem}
+.mv-card p{color:var(--muted)}
+.bento .pcard:nth-child(n){grid-column:span 3;min-height:230px;padding:22px}
+.bento .pcard h3{font-size:1.35rem}
+.bento .pcard p{font-size:14px}
+.bento .pcard .go{display:none}
+@media (max-width:1000px){.bento .pcard:nth-child(n){grid-column:span 6}}
+@media (max-width:700px){.mv{grid-template-columns:minmax(0,1fr)}.bento .pcard:nth-child(n){grid-column:1/-1;min-height:0}}
+.bento .pcard-top{flex-wrap:wrap;gap:8px}.bento .pcard .chip{white-space:normal;line-height:1.4}.bento .pcard .chip+.chip{margin-left:0}
