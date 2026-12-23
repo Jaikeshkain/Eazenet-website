@@ -25,7 +25,8 @@ let ui={tab:"home",cart:{},dg:"",dd:""}; // this screen only
 let page="dash", started=false, localPhone=false, guests=[], peer=null, host=null, link="connecting";
 let saved=null; try{saved=JSON.parse(sessionStorage.getItem("qrc-preview"))}catch(e){}
 if(!isPhone&&saved){S=saved.S;started=saved.started;}
-const hostId=saved?.id||"eazenet-qrc-"+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,"0")).join("");
+const newId=()=>"eazenet-qrc-"+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,"0")).join("");
+let hostId=saved?.id||newId(), ended=false;
 
 const elapsed=()=>Math.floor((Date.now()-S.call.since)/1000);
 const clock=()=>Math.floor(elapsed()/60)+":"+String(elapsed()%60).padStart(2,"0");
@@ -67,27 +68,37 @@ function sync(){
 /* ---------- connection ---------- */
 function startHost(){
   if(!window.Peer){link="failed";return;}
-  peer=new Peer(hostId,window.PEER_OPTS||{});
-  peer.on("open",()=>{link="ready";render();});
-  peer.on("connection",c=>{
-    c.on("open",()=>{guests.push(c);started=true;localPhone=false;c.send(snapshot());sync();toast("Guest phone connected");render();});
-    c.on("data",d=>{if(!d||!GUEST_ACTS.includes(d.act))return;
+  const p=peer=new Peer(hostId,window.PEER_OPTS||{});
+  p.on("open",()=>{if(peer===p){link="ready";render();}});
+  p.on("connection",c=>{
+    c.on("open",()=>{if(peer!==p)return;guests.push(c);started=true;localPhone=false;c.send(snapshot());sync();toast("Guest phone connected");render();});
+    c.on("data",d=>{if(peer!==p||!guests.includes(c)||!d||!GUEST_ACTS.includes(d.act))return;
       apply(d.act,d.act==="chat"?{from:"guest",text:d.arg?.text}:d.arg);});
-    c.on("close",()=>{guests=guests.filter(g=>g!==c);render();});
+    c.on("close",()=>{if(peer===p){guests=guests.filter(g=>g!==c);render();}});
   });
-  peer.on("disconnected",()=>setTimeout(()=>!peer.destroyed&&peer.reconnect(),2000));
-  peer.on("error",e=>{if(e.type==="unavailable-id")setTimeout(()=>location.reload(),3000);else if(!guests.length&&link!=="ready"){link="failed";render();}});
+  p.on("disconnected",()=>setTimeout(()=>peer===p&&!p.destroyed&&p.reconnect(),2000));
+  p.on("error",e=>{if(peer!==p)return;if(e.type==="unavailable-id")setTimeout(()=>location.reload(),3000);else if(!guests.length&&link!=="ready"){link="failed";render();}});
+}
+/* end this session: disconnect phones, clear everything, show a new QR code */
+function restart(){
+  const old=peer;
+  guests.forEach(c=>c.open&&c.send({ended:true}));
+  guests=[];peer=null;link="connecting";
+  setTimeout(()=>old?.destroy(),500); // give the goodbye message time to leave
+  S=fresh();ui={tab:"home",cart:{},dg:"",dd:""};page="dash";started=false;localPhone=false;
+  hostId=newId();startHost();sync();
 }
 let retry=null;
-function again(){link="connecting";render();clearTimeout(retry);retry=setTimeout(join,3000);}
+function again(){if(ended)return;link="connecting";render();clearTimeout(retry);retry=setTimeout(join,3000);}
 function join(){
+  if(ended)return;
   if(!window.Peer){link="failed";render();return;}
   peer?.destroy();
   const p=peer=new Peer(window.PEER_OPTS||{});
   p.on("open",()=>{
     const c=host=p.connect(session,{reliable:true});
     c.on("open",()=>{link="ready";render();});
-    c.on("data",d=>{S=d.S;if(S.call?.state==="active")S.call.since=Date.now()-d.elapsed;render();});
+    c.on("data",d=>{if(d.ended){ended=true;clearTimeout(retry);setTimeout(()=>p.destroy(),0);render();return;}S=d.S;if(S.call?.state==="active")S.call.since=Date.now()-d.elapsed;render();});
     c.on("close",()=>{if(peer===p)again();});
   });
   p.on("error",()=>{if(peer===p)again();});
@@ -109,7 +120,8 @@ const sendForm=(who,key,ph)=>`<form class="send" data-who="${who}"><input data-b
 function phone(){
   const top=`<div class="ph-top"><h2>${HOTEL}</h2><small>Room ${ROOM} · ${GUEST}</small></div>`;
   const solo=(title,text)=>`<div class="phone">${top}<div class="ph-body"><div class="call"><h2>${title}</h2><p class="muted">${text}</p></div></div></div>`;
-  if(isPhone&&link!=="ready")return solo(link==="failed"?"Couldn't connect":"Connecting to reception…",link==="failed"?"Refresh this page to try again.":"Keep the reception screen open on the laptop.");
+  if(ended)return solo("Session ended","Reception restarted the demo. Scan the new QR code to start again.");
+  if(isPhone&&link!=="ready")return solo(link==="failed"?"Couldn't connect":"Connecting to reception…",link==="failed"?"Refresh this page to try again.":"Keep the reception screen open on the laptop. If it was restarted, scan its new QR code.");
   if(S.out)return solo("Thank you for staying with us","Your stay has ended and this phone can no longer contact reception.");
   const c=S.call;
   if(c)return `<div class="phone">${top}<div class="ph-body"><div class="call"><div class="avatar">${icon("phone")}</div>
@@ -185,7 +197,7 @@ const LOCAL={
   local(){started=true;localPhone=true;sync();},
   togglephone(){localPhone=!localPhone;},
   showqr(){started=false;localPhone=false;sync();},
-  reset(){S=fresh();ui={tab:"home",cart:{},dg:"",dd:""};page="dash";sync();}
+  reset(){restart();}
 };
 document.addEventListener("click",e=>{
   if(!isPhone&&!audio&&window.AudioContext)audio=new AudioContext();
