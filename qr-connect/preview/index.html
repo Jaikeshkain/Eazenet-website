@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Hotel Connect · Live preview · Eazenet</title>
+<meta name="description" content="Try a simulated guest phone and reception screen for QR Hotel Connect, with sample data.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{--bg:#0a0e17;--side:#0d1320;--panel:#131a29;--s2:#1a2236;--border:#232c40;--border2:#303a52;--text:#e9edf5;--muted:#8b96ac;--accent:#1f6fe5;--ok:#22c55e;--danger:#f0554a;--warn:#e2984a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px}
+a{color:#6fb4ff;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--s2);border:1px solid var(--border2);border-radius:8px;padding:7px 12px}
+button.p{background:var(--accent);border-color:var(--accent);color:#fff}
+button.ok{background:#15803d;border-color:#15803d;color:#fff}
+button.no{background:#b3322a;border-color:#b3322a;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+input,select{background:var(--side);border:1px solid var(--border2);border-radius:8px;padding:8px 10px;width:100%}
+header{max-width:1240px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:20px}h2{font-size:16px}
+.note,.muted{color:var(--muted)}
+.switch{display:none;gap:8px;max-width:1240px;margin:0 auto 12px}
+.switch button{flex:1}
+main{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.desk{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;min-height:640px;display:grid;grid-template-columns:180px minmax(0,1fr)}
+.side{background:var(--side);border-right:1px solid var(--border);padding:12px;display:flex;flex-direction:column;gap:4px}
+.side button{background:none;border-color:transparent;text-align:left;display:flex;justify-content:space-between;gap:6px}
+.side button[aria-current="true"]{background:var(--s2);border-color:var(--border2)}
+.badge{background:var(--danger);color:#fff;border-radius:99px;padding:0 7px;font-size:12px}
+.work{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.stat b{font-size:24px}
+.tag{font-size:12px;border:1px solid var(--border2);border-radius:99px;padding:1px 9px;color:var(--warn)}
+.tag.done{color:var(--ok)}
+.banner{background:#10331f;border-bottom:1px solid #1d6b3c;padding:12px 16px;grid-column:1/-1}
+.phone{background:var(--panel);border:8px solid #05070c;border-radius:36px;height:640px;display:flex;flex-direction:column;overflow:hidden}
+.ph-top{padding:14px 14px 10px;border-bottom:1px solid var(--border);text-align:center;font-weight:600}
+.ph-body{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border)}
+.tabs button{background:none;border:0;border-radius:0;padding:12px 2px;color:var(--muted)}
+.tabs button[aria-current="true"]{color:var(--text);background:var(--s2)}
+.big{padding:16px;font-weight:600}
+.msgs{display:flex;flex-direction:column;gap:6px}
+.msg{padding:8px 11px;border-radius:12px;background:var(--s2);max-width:85%;align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--accent);color:#fff}
+form.send{display:flex;gap:8px}
+.center{text-align:center;margin:auto;display:flex;flex-direction:column;gap:12px;width:100%}
+@media (max-width:980px){main{grid-template-columns:minmax(0,1fr)}.switch{display:flex}body[data-view="guest"] .desk,body[data-view="desk"] .phone{display:none}.phone{max-width:380px;width:100%;margin:0 auto}}
+@media (max-width:640px){.desk{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--border)}.side button{white-space:nowrap}}
+</style>
+</head>
+<body data-view="guest">
+<header>
+  <div><a href="/qr-connect/">← Back to QR Hotel Connect</a><h1>Live preview</h1><p class="note">A simulation with sample data. No real calls, messages or orders are sent.</p></div>
+  <button id="reset" type="button">Restart preview</button>
+</header>
+<div class="switch"><button type="button" data-view="guest">Guest phone</button><button type="button" data-view="desk">Reception screen</button></div>
+<main><section class="desk" id="desk" aria-label="Reception screen"></section><section class="phone" id="phone" aria-label="Guest phone"></section></main>
+<script>
+const MENU=[["Masala Chai",60],["Veg Sandwich",180],["Paneer Butter Masala",320],["Butter Naan",70],["Gulab Jamun",120]];
+const SERVICES=["Housekeeping","Laundry","Maintenance","Something else"];
+const NAV=[["dash","Dashboard"],["stays","Guest Stays"],["chat","Messages"],["req","Service Requests"],["food","Food Orders"],["hist","Call History"]];
+const REQ=["New","Accepted","Completed"],FOOD=["Received","Preparing","Delivered"];
+const fresh=()=>({stay:"none",name:"Aarav Sharma",room:"204",nights:"2",tab:"home",page:"dash",call:null,chat:[],unreadG:0,unreadD:0,req:[],orders:[],cart:{},history:[],dg:"",dd:""});
+let S=fresh();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const btn=(act,label,cls="",arg="")=>`<button type="button" class="${cls}" data-act="${act}" data-arg="${esc(arg)}">${label}</button>`;
+const tag=(list,i)=>`<span class="tag ${i===list.length-1?"done":""}">${list[i]}</span>`;
+const total=()=>Object.entries(S.cart).reduce((t,[i,q])=>t+MENU[i][1]*q,0);
+const clock=()=>{const s=Math.floor((Date.now()-S.call.since)/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const msgs=me=>`<div class="msgs">${S.chat.map(m=>`<div class="msg ${m.from===me?"me":""}">${esc(m.text)}</div>`).join("")||`<p class="muted">No messages yet.</p>`}</div>`;
+const sendForm=(who,key,ph)=>`<form class="send" data-who="${who}"><input data-bind="${key}" value="${esc(S[key])}" placeholder="${ph}" aria-label="${ph}" maxlength="200"><button class="p">Send</button></form>`;
+
+function guest(){
+  let body,tabs="";
+  const c=S.call;
+  if(S.stay==="none")body=`<h2>Welcome to Demo Grand Hotel</h2><p class="muted">Enter your details. Reception will confirm your check-in.</p>
+    <label>Your name<input data-bind="name" value="${esc(S.name)}" maxlength="40"></label><label>Room number<input data-bind="room" value="${esc(S.room)}" maxlength="6"></label>
+    <label>Nights<input data-bind="nights" type="number" min="1" max="30" value="${esc(S.nights)}"></label>${btn("checkin","Request check-in","p big")}`;
+  else if(S.stay==="pending")body=`<div class="center"><h2>Waiting for reception</h2><p class="muted">Approve this check-in on the reception screen under Guest Stays.</p></div>`;
+  else if(S.stay==="out")body=`<div class="center"><h2>Thank you for staying with us</h2><p class="muted">Your stay has ended and this phone can no longer contact reception.</p></div>`;
+  else if(c)body=`<div class="center"><h2>${c.state==="active"?"Reception connected":c.from==="desk"?"Reception is calling":"Calling reception…"}</h2>
+    <p class="muted">${c.state==="active"?`<span class="timer">${clock()}</span>`:c.from==="desk"?"Room "+esc(S.room):"Please wait while reception picks up."}</p>
+    ${c.state==="ringing"&&c.from==="desk"?btn("answer","Accept","ok big"):""}${btn("hangup",c.state==="active"?"End call":c.from==="desk"?"Decline":"Cancel","no big")}</div>`;
+  else{
+    if(S.tab==="home")body=`<h2>Hello, ${esc(S.name)}</h2><p class="muted">Room ${esc(S.room)} · ${esc(S.nights)} night(s)</p>${btn("call","Call reception","p big")}<p class="muted">Voice call. Calls are recorded for quality and security.</p>
+      <h2>Hotel services</h2><div class="grid">${SERVICES.map(s=>btn("request",s,"big",s)).join("")}</div>
+      ${S.req.length?`<h2>My requests</h2>${S.req.map(r=>`<div class="card row">${r.type}${tag(REQ,r.s)}</div>`).join("")}`:""}`;
+    if(S.tab==="chat")body=`<h2>Reception</h2>${msgs("guest")}<div style="margin-top:auto">${sendForm("guest","dg","Message reception…")}</div>`;
+    if(S.tab==="menu")body=`<h2>Menu</h2>${MENU.map((m,i)=>`<div class="card row"><span>${m[0]}<br><span class="muted">₹${m[1]}</span></span><span class="row">${S.cart[i]?btn("less","−","",i)+S.cart[i]:""}${btn("more","+","",i)}</span></div>`).join("")}
+      ${total()?btn("order",`Place order · ₹${total()}`,"p big"):""}${S.orders.length?`<h2>Your orders</h2>${S.orders.map(o=>`<div class="card"><div class="row">₹${o.total}${tag(FOOD,o.s)}</div><span class="muted">${o.items}</span></div>`).join("")}`:""}`;
+    if(S.tab==="stay")body=`<h2>Your stay</h2><div class="card"><div class="row">Guest<b>${esc(S.name)}</b></div><div class="row">Room<b>${esc(S.room)}</b></div><div class="row">Nights<b>${esc(S.nights)}</b></div></div>${btn("askout","Ask reception for checkout","big")}`;
+    tabs=`<div class="tabs">${[["home","Home"],["chat","Chat"+(S.unreadG?` (${S.unreadG})`:"")],["menu","Menu"],["stay","My stay"]].map(t=>`<button type="button" data-act="tab" data-arg="${t[0]}" aria-current="${S.tab===t[0]}">${t[1]}</button>`).join("")}</div>`;
+  }
+  return `<div class="ph-top">Demo Grand Hotel</div><div class="ph-body">${body}</div>${tabs}`;
+}
+
+function desk(){
+  const c=S.call,n={stays:S.stay==="pending"?1:0,chat:S.unreadD,req:S.req.filter(r=>r.s===0).length,food:S.orders.filter(o=>o.s===0).length};
+  const banner=c?`<div class="banner row"><b>${c.state==="active"?`Call with Room ${esc(S.room)} · <span class="timer">${clock()}</span>`:c.from==="guest"?`Incoming call · Room ${esc(S.room)} · ${esc(S.name)}`:`Calling Room ${esc(S.room)}…`}</b>
+    <span class="row">${c.state==="ringing"&&c.from==="guest"?btn("answer","Accept","ok"):""}${btn("hangup",c.state==="active"?"End call":c.from==="guest"?"Decline":"Cancel","no")}</span></div>`:"";
+  const empty=t=>`<p class="muted">${t}</p>`,inn=S.stay==="active";
+  let v;
+  if(S.page==="dash")v=`<div class="grid">${[["Occupied rooms",inn?1:0],["Open requests",S.req.filter(r=>r.s<2).length],["Open food orders",S.orders.filter(o=>o.s<2).length],["Unread messages",S.unreadD]].map(x=>`<div class="card stat"><span class="muted">${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>${empty("Use the guest phone to check in, call, chat, request a service or order food.")}`;
+  if(S.page==="stays")v=S.stay==="pending"?`<div class="card"><div class="row"><b>Room ${esc(S.room)} · ${esc(S.name)}</b><span class="tag">Check-in requested</span></div><div class="row"><span class="muted">${esc(S.nights)} night(s)</span><span class="row">${btn("reject","Reject")}${btn("approve","Approve check-in","ok")}</span></div></div>`
+    :inn?`<div class="card"><div class="row"><b>Room ${esc(S.room)} · ${esc(S.name)}</b><span class="tag done">Checked in</span></div><div class="row"><span class="muted">${esc(S.nights)} night(s)</span><span class="row">${btn("deskcall","Call room")}${btn("checkout","Check out","no")}</span></div></div>`
+    :empty(S.stay==="out"?"The guest has checked out.":"No check-in requests yet.");
+  if(S.page==="chat")v=inn?`<div class="card"><b>Room ${esc(S.room)} · ${esc(S.name)}</b>${msgs("desk")}${sendForm("desk","dd","Reply to the guest…")}</div>`:empty("Chat opens once a guest is checked in.");
+  if(S.page==="req")v=S.req.map((r,i)=>`<div class="card"><div class="row"><b>Room ${esc(S.room)} · ${r.type}</b>${tag(REQ,r.s)}</div>${r.s<2?`<div>${btn("reqnext",r.s?"Mark completed":"Accept","p",i)}</div>`:""}</div>`).join("")||empty("No service requests yet.");
+  if(S.page==="food")v=S.orders.map((o,i)=>`<div class="card"><div class="row"><b>Room ${esc(S.room)} · ₹${o.total}</b>${tag(FOOD,o.s)}</div><span class="muted">${o.items}</span>${o.s<2?`<div>${btn("foodnext",o.s?"Mark delivered":"Start preparing","p",i)}</div>`:""}</div>`).join("")||empty("No food orders yet.");
+  if(S.page==="hist")v=S.history.map(h=>`<div class="card row">${h}</div>`).join("")||empty("No calls yet.");
+  return `${banner}<nav class="side">${NAV.map(x=>`<button type="button" data-act="page" data-arg="${x[0]}" aria-current="${S.page===x[0]}"><span>${x[1]}</span>${n[x[0]]?`<span class="badge">${n[x[0]]}</span>`:""}</button>`).join("")}</nav><div class="work"><h2>${NAV.find(x=>x[0]===S.page)[1]}</h2>${v}</div>`;
+}
+
+function render(){
+  if(S.page==="chat")S.unreadD=0;
+  if(S.tab==="chat"&&!S.call)S.unreadG=0;
+  $("desk").innerHTML=desk();$("phone").innerHTML=guest();
+}
+const endCall=()=>{if(!S.call)return;S.history.unshift(`Room ${esc(S.room)} · ${S.call.state==="active"?"Answered, "+clock():"Not answered"}`);S.call=null;};
+const ACT={
+  checkin(){if(!S.name.trim()||!S.room.trim())return;S.stay="pending";},
+  approve(){S.stay="active";S.tab="home";},
+  reject(){S.stay="none";},
+  checkout(){endCall();S.stay="out";S.cart={};},
+  call(){S.call={from:"guest",state:"ringing"};},
+  deskcall(){if(!S.call)S.call={from:"desk",state:"ringing"};},
+  answer(){S.call.state="active";S.call.since=Date.now();},
+  hangup:endCall,
+  tab(a){S.tab=a;},
+  page(a){S.page=a;},
+  request(a){S.req.unshift({type:a,s:0});},
+  reqnext(a){S.req[a].s++;},
+  more(a){S.cart[a]=(S.cart[a]||0)+1;},
+  less(a){if(--S.cart[a]<1)delete S.cart[a];},
+  order(){S.orders.unshift({total:total(),items:Object.entries(S.cart).map(([i,q])=>q+" × "+MENU[i][0]).join(", "),s:0});S.cart={};},
+  foodnext(a){S.orders[a].s++;},
+  askout(){S.chat.push({from:"guest",text:"I would like to check out, please."});S.unreadD++;S.tab="chat";}
+};
+document.addEventListener("click",e=>{
+  const v=e.target.closest("[data-view]:not(body)");if(v){document.body.dataset.view=v.dataset.view;return;}
+  const b=e.target.closest("[data-act]");if(!b)return;ACT[b.dataset.act](b.dataset.arg);render();
+});
+document.addEventListener("input",e=>{const k=e.target.dataset.bind;if(k)S[k]=e.target.value;});
+document.addEventListener("submit",e=>{
+  e.preventDefault();const who=e.target.dataset.who,key=who==="guest"?"dg":"dd",text=S[key].trim();if(!text)return;
+  S.chat.push({from:who,text});S[key]="";S[who==="guest"?"unreadD":"unreadG"]++;render();
+});
+$("reset").onclick=()=>{S=fresh();document.body.dataset.view="guest";render();};
+setInterval(()=>{if(S.call&&S.call.state==="active")document.querySelectorAll(".timer").forEach(t=>t.textContent=clock());},1000);
+render();
+</script>
+</body>
+</html>

@@ -45,6 +45,7 @@ const I = {
 /* ---------- product data ---------- */
 const P = {
   "qr-connect": {
+    preview:"/qr-connect/preview/",
     name:"QR Hotel Connect", short:"QR Hotel Connect", color:"#3ee0ff", cat:"Hospitality · SaaS", status:"Live",
     tagline:"Say goodbye to traditional hotel telephones.",
     full:"One QR. Every Room. Complete Communication.",
@@ -313,7 +314,7 @@ function renderProduct(id){
     <div class="cta-row">
       ${p.cta?`<button class="btn btn-primary" type="button" data-jump="pv-platforms">${p.cta} <span class="arr">→</span></button>`:`<button class="btn btn-primary" type="button" data-jump="contact-p">${p.demoLabel||"Book a demo"} <span class="arr">→</span></button>`}
       ${p.exploreFeatures?`<button class="btn btn-ghost" type="button" data-jump="features">Explore features</button>`:""}
-      <button class="btn btn-ghost" type="button" data-jump="contact-p">Ask about pricing</button>
+      ${p.preview?`<a class="btn btn-primary" href="${p.preview}">Live preview <span class="arr">→</span></a>`:""}<button class="btn btn-ghost" type="button" data-jump="contact-p">Ask about pricing</button>
       <button class="btn btn-ghost" type="button" data-share>${I.share} Share</button>
       ${hint}
     </div>
