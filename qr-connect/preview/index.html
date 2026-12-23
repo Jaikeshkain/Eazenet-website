@@ -65,7 +65,7 @@ const MENU=[["Masala Chai",60],["Veg Sandwich",180],["Paneer Butter Masala",320]
 const SERVICES=["Housekeeping","Laundry","Maintenance","Something else"];
 const NAV=[["dash","Dashboard"],["stays","Guest Stays"],["chat","Messages"],["req","Service Requests"],["food","Food Orders"],["hist","Call History"]];
 const REQ=["New","Accepted","Completed"],FOOD=["Received","Preparing","Delivered"];
-const fresh=()=>({stay:"none",name:"Aarav Sharma",room:"204",nights:"2",tab:"home",page:"dash",call:null,chat:[],unreadG:0,unreadD:0,req:[],orders:[],cart:{},history:[],dg:"",dd:""});
+const fresh=()=>({stay:"active",name:"Aarav Sharma",room:"204",nights:"2",tab:"home",page:"dash",call:null,chat:[],unreadG:0,unreadD:0,req:[],orders:[],cart:{},history:[],dg:"",dd:""});
 let S=fresh();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -79,11 +79,7 @@ const sendForm=(who,key,ph)=>`<form class="send" data-who="${who}"><input data-b
 function guest(){
   let body,tabs="";
   const c=S.call;
-  if(S.stay==="none")body=`<h2>Welcome to Demo Grand Hotel</h2><p class="muted">Enter your details. Reception will confirm your check-in.</p>
-    <label>Your name<input data-bind="name" value="${esc(S.name)}" maxlength="40"></label><label>Room number<input data-bind="room" value="${esc(S.room)}" maxlength="6"></label>
-    <label>Nights<input data-bind="nights" type="number" min="1" max="30" value="${esc(S.nights)}"></label>${btn("checkin","Request check-in","p big")}`;
-  else if(S.stay==="pending")body=`<div class="center"><h2>Waiting for reception</h2><p class="muted">Approve this check-in on the reception screen under Guest Stays.</p></div>`;
-  else if(S.stay==="out")body=`<div class="center"><h2>Thank you for staying with us</h2><p class="muted">Your stay has ended and this phone can no longer contact reception.</p></div>`;
+  if(S.stay==="out")body=`<div class="center"><h2>Thank you for staying with us</h2><p class="muted">Your stay has ended and this phone can no longer contact reception.</p></div>`;
   else if(c)body=`<div class="center"><h2>${c.state==="active"?"Reception connected":c.from==="desk"?"Reception is calling":"Calling reception…"}</h2>
     <p class="muted">${c.state==="active"?`<span class="timer">${clock()}</span>`:c.from==="desk"?"Room "+esc(S.room):"Please wait while reception picks up."}</p>
     ${c.state==="ringing"&&c.from==="desk"?btn("answer","Accept","ok big"):""}${btn("hangup",c.state==="active"?"End call":c.from==="desk"?"Decline":"Cancel","no big")}</div>`;
@@ -101,15 +97,13 @@ function guest(){
 }
 
 function desk(){
-  const c=S.call,n={stays:S.stay==="pending"?1:0,chat:S.unreadD,req:S.req.filter(r=>r.s===0).length,food:S.orders.filter(o=>o.s===0).length};
+  const c=S.call,n={chat:S.unreadD,req:S.req.filter(r=>r.s===0).length,food:S.orders.filter(o=>o.s===0).length};
   const banner=c?`<div class="banner row"><b>${c.state==="active"?`Call with Room ${esc(S.room)} · <span class="timer">${clock()}</span>`:c.from==="guest"?`Incoming call · Room ${esc(S.room)} · ${esc(S.name)}`:`Calling Room ${esc(S.room)}…`}</b>
     <span class="row">${c.state==="ringing"&&c.from==="guest"?btn("answer","Accept","ok"):""}${btn("hangup",c.state==="active"?"End call":c.from==="guest"?"Decline":"Cancel","no")}</span></div>`:"";
   const empty=t=>`<p class="muted">${t}</p>`,inn=S.stay==="active";
   let v;
-  if(S.page==="dash")v=`<div class="grid">${[["Occupied rooms",inn?1:0],["Open requests",S.req.filter(r=>r.s<2).length],["Open food orders",S.orders.filter(o=>o.s<2).length],["Unread messages",S.unreadD]].map(x=>`<div class="card stat"><span class="muted">${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>${empty("Use the guest phone to check in, call, chat, request a service or order food.")}`;
-  if(S.page==="stays")v=S.stay==="pending"?`<div class="card"><div class="row"><b>Room ${esc(S.room)} · ${esc(S.name)}</b><span class="tag">Check-in requested</span></div><div class="row"><span class="muted">${esc(S.nights)} night(s)</span><span class="row">${btn("reject","Reject")}${btn("approve","Approve check-in","ok")}</span></div></div>`
-    :inn?`<div class="card"><div class="row"><b>Room ${esc(S.room)} · ${esc(S.name)}</b><span class="tag done">Checked in</span></div><div class="row"><span class="muted">${esc(S.nights)} night(s)</span><span class="row">${btn("deskcall","Call room")}${btn("checkout","Check out","no")}</span></div></div>`
-    :empty(S.stay==="out"?"The guest has checked out.":"No check-in requests yet.");
+  if(S.page==="dash")v=`<div class="grid">${[["Occupied rooms",inn?1:0],["Open requests",S.req.filter(r=>r.s<2).length],["Open food orders",S.orders.filter(o=>o.s<2).length],["Unread messages",S.unreadD]].map(x=>`<div class="card stat"><span class="muted">${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>${empty("Use the guest phone to call, chat, request a service or order food.")}`;
+  if(S.page==="stays")v=inn?`<div class="card"><div class="row"><b>Room ${esc(S.room)} · ${esc(S.name)}</b><span class="tag done">Checked in</span></div><div class="row"><span class="muted">${esc(S.nights)} night(s)</span><span class="row">${btn("deskcall","Call room")}${btn("checkout","Check out","no")}</span></div></div>`:empty("The guest has checked out. Restart the preview to begin again.");
   if(S.page==="chat")v=inn?`<div class="card"><b>Room ${esc(S.room)} · ${esc(S.name)}</b>${msgs("desk")}${sendForm("desk","dd","Reply to the guest…")}</div>`:empty("Chat opens once a guest is checked in.");
   if(S.page==="req")v=S.req.map((r,i)=>`<div class="card"><div class="row"><b>Room ${esc(S.room)} · ${r.type}</b>${tag(REQ,r.s)}</div>${r.s<2?`<div>${btn("reqnext",r.s?"Mark completed":"Accept","p",i)}</div>`:""}</div>`).join("")||empty("No service requests yet.");
   if(S.page==="food")v=S.orders.map((o,i)=>`<div class="card"><div class="row"><b>Room ${esc(S.room)} · ₹${o.total}</b>${tag(FOOD,o.s)}</div><span class="muted">${o.items}</span>${o.s<2?`<div>${btn("foodnext",o.s?"Mark delivered":"Start preparing","p",i)}</div>`:""}</div>`).join("")||empty("No food orders yet.");
@@ -124,9 +118,6 @@ function render(){
 }
 const endCall=()=>{if(!S.call)return;S.history.unshift(`Room ${esc(S.room)} · ${S.call.state==="active"?"Answered, "+clock():"Not answered"}`);S.call=null;};
 const ACT={
-  checkin(){if(!S.name.trim()||!S.room.trim())return;S.stay="pending";},
-  approve(){S.stay="active";S.tab="home";},
-  reject(){S.stay="none";},
   checkout(){endCall();S.stay="out";S.cart={};},
   call(){S.call={from:"guest",state:"ringing"};},
   deskcall(){if(!S.call)S.call={from:"desk",state:"ringing"};},
